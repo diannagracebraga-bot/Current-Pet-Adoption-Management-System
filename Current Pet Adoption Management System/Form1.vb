@@ -179,8 +179,6 @@ Public Class Form1
         Dim btn As Button = CType(sender, Button)
         selectedPetID = btn.Tag.ToString()
         If FormPetDetails.ShowDialog() = DialogResult.Retry Then
-            Form2.Show()
-            Me.Hide()
             Return
         End If
         loadFeaturedPets()
@@ -189,8 +187,7 @@ Public Class Form1
     Private Sub CardAdoptButton_Click(sender As Object, e As EventArgs)
         If Not IsLoggedIn Then
             MessageBox.Show("Please log in first to adopt a pet.", "Login Required", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            Form2.Show()
-            Me.Hide()
+
             Return
         End If
 
@@ -207,21 +204,20 @@ Public Class Form1
         loadFeaturedPets()
     End Sub
 
-    Private Sub btnAdopt_Click(sender As Object, e As EventArgs) Handles btnAdopt.Click, btnBrowse.Click
+    Private Sub btnAdopt_Click(sender As Object, e As EventArgs) Handles btnBrowse.Click
         Form7.Show()
         Me.Hide()
     End Sub
 
     Private Sub lnkViewAll_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lnkViewAll.LinkClicked
-        Form6.Show()
+        Form7.Show()
         Me.Hide()
     End Sub
 
-    Private Sub btnSet_Click(sender As Object, e As EventArgs) Handles btnSet.Click, btnPost.Click
-        If Not IsLoggedIn Then
+    Private Sub btnSet_Click(sender As Object, e As EventArgs) Handles btnPost.Click
+        If Not isLoggedIn Then
             MessageBox.Show("Please log in first to add a pet for adoption.", "Login Required", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            Form2.Show()
-            Me.Hide()
+
             Return
         End If
         Form4.Show()
@@ -231,8 +227,7 @@ Public Class Form1
     Private Sub btnRecords_Click(sender As Object, e As EventArgs) Handles btnRecords.Click, btnHistory.Click
         If Not IsLoggedIn Then
             MessageBox.Show("Please log in first to view your pet records.", "Login Required", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            Form2.Show()
-            Me.Hide()
+
             Return
         End If
         Form5.Show()

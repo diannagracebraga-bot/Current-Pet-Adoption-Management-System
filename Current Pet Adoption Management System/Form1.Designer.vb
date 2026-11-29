@@ -17,8 +17,6 @@ Partial Class Form1
     Friend WithEvents pnlHeader As System.Windows.Forms.Panel
     Friend WithEvents btnLogo As System.Windows.Forms.Button
     Friend WithEvents btnHome As System.Windows.Forms.Button
-    Friend WithEvents btnAdopt As System.Windows.Forms.Button
-    Friend WithEvents btnSet As System.Windows.Forms.Button
     Friend WithEvents btnRecords As System.Windows.Forms.Button
     Friend WithEvents btnAbout As System.Windows.Forms.Button
     Friend WithEvents btnAdmin As System.Windows.Forms.Button
@@ -36,7 +34,6 @@ Partial Class Form1
     Friend WithEvents btnHistory As System.Windows.Forms.Button
     Friend WithEvents lblFeatured As System.Windows.Forms.Label
     Friend WithEvents lblFeaturedSub As System.Windows.Forms.Label
-    Friend WithEvents lnkViewAll As System.Windows.Forms.LinkLabel
     Friend WithEvents flpFeatured As System.Windows.Forms.FlowLayoutPanel
 
     <System.Diagnostics.DebuggerStepThrough()>
@@ -46,8 +43,6 @@ Partial Class Form1
         Me.btnAdmin = New System.Windows.Forms.Button()
         Me.btnAbout = New System.Windows.Forms.Button()
         Me.btnRecords = New System.Windows.Forms.Button()
-        Me.btnSet = New System.Windows.Forms.Button()
-        Me.btnAdopt = New System.Windows.Forms.Button()
         Me.btnHome = New System.Windows.Forms.Button()
         Me.btnLogo = New System.Windows.Forms.Button()
         Me.lblTitle = New System.Windows.Forms.Label()
@@ -63,8 +58,8 @@ Partial Class Form1
         Me.lblDesc3 = New System.Windows.Forms.Label()
         Me.lblFeatured = New System.Windows.Forms.Label()
         Me.lblFeaturedSub = New System.Windows.Forms.Label()
-        Me.lnkViewAll = New System.Windows.Forms.LinkLabel()
         Me.flpFeatured = New System.Windows.Forms.FlowLayoutPanel()
+        Me.lnkViewAll = New System.Windows.Forms.LinkLabel()
         Me.pnlHeader.SuspendLayout()
         Me.grpAdopt.SuspendLayout()
         Me.grpSet.SuspendLayout()
@@ -78,8 +73,6 @@ Partial Class Form1
         Me.pnlHeader.Controls.Add(Me.btnAdmin)
         Me.pnlHeader.Controls.Add(Me.btnAbout)
         Me.pnlHeader.Controls.Add(Me.btnRecords)
-        Me.pnlHeader.Controls.Add(Me.btnSet)
-        Me.pnlHeader.Controls.Add(Me.btnAdopt)
         Me.pnlHeader.Controls.Add(Me.btnHome)
         Me.pnlHeader.Controls.Add(Me.btnLogo)
         Me.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top
@@ -123,7 +116,7 @@ Partial Class Form1
         Me.btnAbout.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnAbout.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
         Me.btnAbout.ForeColor = System.Drawing.Color.FromArgb(CType(CType(24, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(27, Byte), Integer))
-        Me.btnAbout.Location = New System.Drawing.Point(545, 14)
+        Me.btnAbout.Location = New System.Drawing.Point(360, 14)
         Me.btnAbout.Name = "btnAbout"
         Me.btnAbout.Size = New System.Drawing.Size(75, 32)
         Me.btnAbout.TabIndex = 5
@@ -136,38 +129,12 @@ Partial Class Form1
         Me.btnRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnRecords.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
         Me.btnRecords.ForeColor = System.Drawing.Color.FromArgb(CType(CType(24, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(27, Byte), Integer))
-        Me.btnRecords.Location = New System.Drawing.Point(425, 14)
+        Me.btnRecords.Location = New System.Drawing.Point(228, 14)
         Me.btnRecords.Name = "btnRecords"
         Me.btnRecords.Size = New System.Drawing.Size(110, 32)
         Me.btnRecords.TabIndex = 4
         Me.btnRecords.Text = "My Adoptions"
         Me.btnRecords.UseVisualStyleBackColor = False
-        '
-        'btnSet
-        '
-        Me.btnSet.BackColor = System.Drawing.Color.FromArgb(CType(CType(251, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(240, Byte), Integer))
-        Me.btnSet.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSet.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
-        Me.btnSet.ForeColor = System.Drawing.Color.FromArgb(CType(CType(24, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(27, Byte), Integer))
-        Me.btnSet.Location = New System.Drawing.Point(305, 14)
-        Me.btnSet.Name = "btnSet"
-        Me.btnSet.Size = New System.Drawing.Size(110, 32)
-        Me.btnSet.TabIndex = 3
-        Me.btnSet.Text = "Set Adoption"
-        Me.btnSet.UseVisualStyleBackColor = False
-        '
-        'btnAdopt
-        '
-        Me.btnAdopt.BackColor = System.Drawing.Color.FromArgb(CType(CType(251, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(240, Byte), Integer))
-        Me.btnAdopt.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnAdopt.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
-        Me.btnAdopt.ForeColor = System.Drawing.Color.FromArgb(CType(CType(24, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(27, Byte), Integer))
-        Me.btnAdopt.Location = New System.Drawing.Point(205, 14)
-        Me.btnAdopt.Name = "btnAdopt"
-        Me.btnAdopt.Size = New System.Drawing.Size(90, 32)
-        Me.btnAdopt.TabIndex = 2
-        Me.btnAdopt.Text = "Adopt Me"
-        Me.btnAdopt.UseVisualStyleBackColor = False
         '
         'btnHome
         '
@@ -175,7 +142,7 @@ Partial Class Form1
         Me.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnHome.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
         Me.btnHome.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(92, Byte), Integer), CType(CType(30, Byte), Integer))
-        Me.btnHome.Location = New System.Drawing.Point(125, 14)
+        Me.btnHome.Location = New System.Drawing.Point(133, 14)
         Me.btnHome.Name = "btnHome"
         Me.btnHome.Size = New System.Drawing.Size(70, 32)
         Me.btnHome.TabIndex = 1
@@ -203,7 +170,7 @@ Partial Class Form1
         Me.lblTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(24, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(27, Byte), Integer))
         Me.lblTitle.Location = New System.Drawing.Point(290, 74)
         Me.lblTitle.Name = "lblTitle"
-        Me.lblTitle.Size = New System.Drawing.Size(397, 40)
+        Me.lblTitle.Size = New System.Drawing.Size(467, 50)
         Me.lblTitle.TabIndex = 1
         Me.lblTitle.Text = "Find your new best friend"
         Me.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -216,7 +183,7 @@ Partial Class Form1
         Me.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(63, Byte), Integer), CType(CType(63, Byte), Integer), CType(CType(70, Byte), Integer))
         Me.lblSubtitle.Location = New System.Drawing.Point(312, 118)
         Me.lblSubtitle.Name = "lblSubtitle"
-        Me.lblSubtitle.Size = New System.Drawing.Size(344, 20)
+        Me.lblSubtitle.Size = New System.Drawing.Size(423, 25)
         Me.lblSubtitle.TabIndex = 2
         Me.lblSubtitle.Text = "Give a loving pet a safe and happy forever home."
         Me.lblSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
@@ -256,7 +223,8 @@ Partial Class Form1
         Me.lblDesc1.Name = "lblDesc1"
         Me.lblDesc1.Size = New System.Drawing.Size(268, 52)
         Me.lblDesc1.TabIndex = 0
-        Me.lblDesc1.Text = "Explore dogs, cats, and small animals ready for adoption. Filter by species, age, and lifestyle."
+        Me.lblDesc1.Text = "Explore dogs, cats, and small animals ready for adoption. Filter by species, age," &
+    " and lifestyle."
         '
         'grpSet
         '
@@ -293,7 +261,8 @@ Partial Class Form1
         Me.lblDesc2.Name = "lblDesc2"
         Me.lblDesc2.Size = New System.Drawing.Size(268, 52)
         Me.lblDesc2.TabIndex = 0
-        Me.lblDesc2.Text = "Rehome your pet safely. Register companion medical logs, traits, and temperament ratings."
+        Me.lblDesc2.Text = "Rehome your pet safely. Register companion medical logs, traits, and temperament " &
+    "ratings."
         '
         'grpRecords
         '
@@ -332,7 +301,8 @@ Partial Class Form1
         Me.lblDesc3.Name = "lblDesc3"
         Me.lblDesc3.Size = New System.Drawing.Size(268, 52)
         Me.lblDesc3.TabIndex = 0
-        Me.lblDesc3.Text = "Monitor active listings, shelter staff verification status, and adoption applications."
+        Me.lblDesc3.Text = "Monitor active listings, shelter staff verification status, and adoption applicat" &
+    "ions."
         '
         'lblFeatured
         '
@@ -341,7 +311,7 @@ Partial Class Form1
         Me.lblFeatured.ForeColor = System.Drawing.Color.FromArgb(CType(CType(24, Byte), Integer), CType(CType(24, Byte), Integer), CType(CType(27, Byte), Integer))
         Me.lblFeatured.Location = New System.Drawing.Point(24, 298)
         Me.lblFeatured.Name = "lblFeatured"
-        Me.lblFeatured.Size = New System.Drawing.Size(316, 30)
+        Me.lblFeatured.Size = New System.Drawing.Size(445, 37)
         Me.lblFeatured.TabIndex = 6
         Me.lblFeatured.Text = "Featured Pets Looking for Homes"
         '
@@ -352,23 +322,9 @@ Partial Class Form1
         Me.lblFeaturedSub.ForeColor = System.Drawing.Color.FromArgb(CType(CType(113, Byte), Integer), CType(CType(113, Byte), Integer), CType(CType(122, Byte), Integer))
         Me.lblFeaturedSub.Location = New System.Drawing.Point(26, 328)
         Me.lblFeaturedSub.Name = "lblFeaturedSub"
-        Me.lblFeaturedSub.Size = New System.Drawing.Size(218, 15)
+        Me.lblFeaturedSub.Size = New System.Drawing.Size(276, 20)
         Me.lblFeaturedSub.TabIndex = 7
         Me.lblFeaturedSub.Text = "Urgent companions waiting to meet you"
-        '
-        'lnkViewAll
-        '
-        Me.lnkViewAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lnkViewAll.AutoSize = True
-        Me.lnkViewAll.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold)
-        Me.lnkViewAll.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline
-        Me.lnkViewAll.LinkColor = System.Drawing.Color.FromArgb(CType(CType(31, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(40, Byte), Integer))
-        Me.lnkViewAll.Location = New System.Drawing.Point(892, 310)
-        Me.lnkViewAll.Name = "lnkViewAll"
-        Me.lnkViewAll.Size = New System.Drawing.Size(68, 17)
-        Me.lnkViewAll.TabIndex = 8
-        Me.lnkViewAll.TabStop = True
-        Me.lnkViewAll.Text = "View All >"
         '
         'flpFeatured
         '
@@ -382,9 +338,23 @@ Partial Class Form1
         Me.flpFeatured.Size = New System.Drawing.Size(942, 338)
         Me.flpFeatured.TabIndex = 9
         '
+        'lnkViewAll
+        '
+        Me.lnkViewAll.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lnkViewAll.AutoSize = True
+        Me.lnkViewAll.Font = New System.Drawing.Font("Segoe UI", 9.5!, System.Drawing.FontStyle.Bold)
+        Me.lnkViewAll.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline
+        Me.lnkViewAll.LinkColor = System.Drawing.Color.FromArgb(CType(CType(31, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(40, Byte), Integer))
+        Me.lnkViewAll.Location = New System.Drawing.Point(892, 310)
+        Me.lnkViewAll.Name = "lnkViewAll"
+        Me.lnkViewAll.Size = New System.Drawing.Size(88, 21)
+        Me.lnkViewAll.TabIndex = 8
+        Me.lnkViewAll.TabStop = True
+        Me.lnkViewAll.Text = "View All >"
+        '
         'Form1
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(234, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(984, 705)
@@ -412,4 +382,5 @@ Partial Class Form1
 
     End Sub
 
+    Friend WithEvents lnkViewAll As LinkLabel
 End Class

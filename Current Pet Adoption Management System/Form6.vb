@@ -24,7 +24,7 @@ Public Class Form6
     End Sub
 
     Private Sub flpQueue_SizeChanged(sender As Object, e As EventArgs) Handles flpQueue.SizeChanged
-        Dim targetWidth As Integer = Math.Max(890, flpQueue.ClientSize.Width - 20)
+        Dim targetWidth As Integer = Math.Max(1020, flpQueue.ClientSize.Width - 20)
         For Each ctrl As Control In flpQueue.Controls
             ctrl.Width = targetWidth
         Next
@@ -80,17 +80,17 @@ Public Class Form6
         Me.Hide()
     End Sub
 
-    Private Sub btnAdopt_Click(sender As Object, e As EventArgs) Handles btnAdopt.Click
+    Private Sub btnAdopt_Click(sender As Object, e As EventArgs)
         Form7.Show()
         Me.Hide()
     End Sub
 
-    Private Sub btnSet_Click(sender As Object, e As EventArgs) Handles btnSet.Click
+    Private Sub btnSet_Click(sender As Object, e As EventArgs)
         Form4.Show()
         Me.Hide()
     End Sub
 
-    Private Sub btnAbout_Click(sender As Object, e As EventArgs) Handles btnAbout.Click
+    Private Sub btnAbout_Click(sender As Object, e As EventArgs)
         Form8.Show()
         Me.Hide()
     End Sub
@@ -181,7 +181,7 @@ Public Class Form6
         Dim dateAdded As String = row("date_added").ToString()
         Dim statusText As String = row("status").ToString()
 
-        Dim rowWidth As Integer = Math.Max(890, flpQueue.ClientSize.Width - 20)
+        Dim rowWidth As Integer = Math.Max(1020, flpQueue.ClientSize.Width - 20)
         Dim pnlRow As New Panel()
         pnlRow.Size = New Size(rowWidth, 62)
         pnlRow.BackColor = Color.White
@@ -273,6 +273,8 @@ Public Class Form6
             lblRowStatus.ForeColor = Color.FromArgb(146, 64, 14)
         End If
 
+
+
         ' 6. Actions
         Dim btnEye As New Button()
         btnEye.Text = "👁"
@@ -298,7 +300,7 @@ Public Class Form6
             btnApproveRow.FlatStyle = FlatStyle.Flat
             btnApproveRow.FlatAppearance.BorderSize = 0
             btnApproveRow.Size = New Size(64, 26)
-            btnApproveRow.Location = New Point(rowWidth - 172, 18)
+            btnApproveRow.Location = New Point(rowWidth - 240, 18)
             btnApproveRow.Anchor = AnchorStyles.Top Or AnchorStyles.Right
             btnApproveRow.Cursor = Cursors.Hand
             AddHandler btnApproveRow.Click, AddressOf btnRowApprove_Click
@@ -312,7 +314,7 @@ Public Class Form6
             btnRejectRow.FlatStyle = FlatStyle.Flat
             btnRejectRow.FlatAppearance.BorderSize = 0
             btnRejectRow.Size = New Size(56, 26)
-            btnRejectRow.Location = New Point(rowWidth - 104, 18)
+            btnRejectRow.Location = New Point(rowWidth - 170, 18)
             btnRejectRow.Anchor = AnchorStyles.Top Or AnchorStyles.Right
             btnRejectRow.Cursor = Cursors.Hand
             AddHandler btnRejectRow.Click, AddressOf btnRowReject_Click
@@ -329,13 +331,30 @@ Public Class Form6
             btnResetRow.FlatStyle = FlatStyle.Flat
             btnResetRow.FlatAppearance.BorderColor = Color.FromArgb(212, 212, 216)
             btnResetRow.Size = New Size(56, 26)
-            btnResetRow.Location = New Point(rowWidth - 104, 18)
+            btnResetRow.Location = New Point(rowWidth - 170, 18)
             btnResetRow.Anchor = AnchorStyles.Top Or AnchorStyles.Right
             btnResetRow.Cursor = Cursors.Hand
             AddHandler btnResetRow.Click, AddressOf btnRowReset_Click
             pnlRow.Controls.Add(btnResetRow)
         End If
 
+
+        ' EDIT BUTTON
+        Dim btnEditRow As New Button()
+        btnEditRow.Text = "Edit"
+        btnEditRow.Tag = petId
+        btnEditRow.Font = New Font("Segoe UI", 8.0F, FontStyle.Bold)
+        btnEditRow.BackColor = Color.FromArgb(59, 130, 246)
+        btnEditRow.ForeColor = Color.White
+        btnEditRow.FlatStyle = FlatStyle.Flat
+        btnEditRow.FlatAppearance.BorderSize = 0
+        btnEditRow.Size = New Size(52, 26)
+        btnEditRow.Location = New Point(rowWidth - 112, 18)
+        btnEditRow.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        btnEditRow.Cursor = Cursors.Hand
+        AddHandler btnEditRow.Click, AddressOf btnRowEdit_Click
+
+        ' ADD CONTROLS TO ROW
         pnlRow.Controls.Add(picThumb)
         pnlRow.Controls.Add(lblPetName)
         pnlRow.Controls.Add(lblSpecies)
@@ -345,6 +364,7 @@ Public Class Form6
         pnlRow.Controls.Add(lblDate)
         pnlRow.Controls.Add(lblRowStatus)
         pnlRow.Controls.Add(btnEye)
+        pnlRow.Controls.Add(btnEditRow)
         pnlRow.Controls.Add(pnlDivider)
 
         Return pnlRow
@@ -363,7 +383,7 @@ Public Class Form6
         Dim dateApplied As String = row("date_submitted").ToString()
         Dim statusText As String = row("status").ToString()
 
-        Dim rowWidth As Integer = Math.Max(890, flpQueue.ClientSize.Width - 20)
+        Dim rowWidth As Integer = Math.Max(950, flpQueue.ClientSize.Width - 20)
         Dim pnlRow As New Panel()
         pnlRow.Size = New Size(rowWidth, 62)
         pnlRow.BackColor = Color.White
@@ -457,6 +477,8 @@ Public Class Form6
                                     "Status: " & statusText & vbCrLf & vbCrLf &
                                     "Message:" & vbCrLf & If(String.IsNullOrWhiteSpace(msg), "(No message provided)", msg)
 
+
+
         Dim btnEye As New Button()
         btnEye.Text = "👁"
         btnEye.Tag = infoPayload
@@ -472,6 +494,7 @@ Public Class Form6
         AddHandler btnEye.Click, AddressOf btnAdoptionView_Click
 
         Dim idPair As String = appId & "|" & petId
+
         If statusText = "Approved" OrElse statusText = "Rejected" Then
             Dim btnResetRow As New Button()
             btnResetRow.Text = "Reset"
@@ -486,6 +509,7 @@ Public Class Form6
             btnResetRow.Anchor = AnchorStyles.Top Or AnchorStyles.Right
             btnResetRow.Cursor = Cursors.Hand
             AddHandler btnResetRow.Click, AddressOf btnAdoptionReset_Click
+
             pnlRow.Controls.Add(btnResetRow)
         Else
             Dim btnApproveRow As New Button()
@@ -556,6 +580,17 @@ Public Class Form6
         Dim btn As Button = CType(sender, Button)
         selectedPetID = btn.Tag.ToString()
         FormPetDetails.ShowDialog()
+        loadAdminPets()
+    End Sub
+    Private Sub btnRowEdit_Click(sender As Object, e As EventArgs)
+        Dim btn As Button = CType(sender, Button)
+        selectedPetID = btn.Tag.ToString()
+
+        Dim editForm As New Form4()
+        editForm.isEditMode = True
+        editForm.ShowDialog()
+        editForm.Dispose()
+
         loadAdminPets()
     End Sub
 

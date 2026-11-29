@@ -13,8 +13,6 @@ Partial Class Form4
     End Sub
 
     Private components As System.ComponentModel.IContainer
-
-    Friend WithEvents btnRecords As System.Windows.Forms.Button
     Friend WithEvents btnBack As System.Windows.Forms.Button
     Friend WithEvents lblTitle As System.Windows.Forms.Label
     Friend WithEvents lblSubtitle As System.Windows.Forms.Label
@@ -76,7 +74,6 @@ Partial Class Form4
 
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.btnRecords = New System.Windows.Forms.Button()
         Me.btnBack = New System.Windows.Forms.Button()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.lblSubtitle = New System.Windows.Forms.Label()
@@ -147,20 +144,6 @@ Partial Class Form4
         CType(Me.picPet, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
-        'btnRecords
-        '
-        Me.btnRecords.BackColor = System.Drawing.Color.White
-        Me.btnRecords.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(210, Byte), Integer), CType(CType(210, Byte), Integer))
-        Me.btnRecords.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnRecords.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
-        Me.btnRecords.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
-        Me.btnRecords.Location = New System.Drawing.Point(30, 15)
-        Me.btnRecords.Name = "btnRecords"
-        Me.btnRecords.Size = New System.Drawing.Size(130, 32)
-        Me.btnRecords.TabIndex = 0
-        Me.btnRecords.Text = "📁 My Adoptions"
-        Me.btnRecords.UseVisualStyleBackColor = False
-        '
         'btnBack
         '
         Me.btnBack.BackColor = System.Drawing.Color.White
@@ -168,7 +151,7 @@ Partial Class Form4
         Me.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnBack.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold)
         Me.btnBack.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
-        Me.btnBack.Location = New System.Drawing.Point(740, 15)
+        Me.btnBack.Location = New System.Drawing.Point(30, 13)
         Me.btnBack.Name = "btnBack"
         Me.btnBack.Size = New System.Drawing.Size(155, 32)
         Me.btnBack.TabIndex = 1
@@ -231,7 +214,7 @@ Partial Class Form4
         Me.lblName.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblName.Location = New System.Drawing.Point(12, 30)
         Me.lblName.Name = "lblName"
-        Me.lblName.Size = New System.Drawing.Size(43, 15)
+        Me.lblName.Size = New System.Drawing.Size(55, 20)
         Me.lblName.TabIndex = 0
         Me.lblName.Text = "Name:"
         '
@@ -240,7 +223,7 @@ Partial Class Form4
         Me.txtName.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtName.Location = New System.Drawing.Point(80, 27)
         Me.txtName.Name = "txtName"
-        Me.txtName.Size = New System.Drawing.Size(185, 23)
+        Me.txtName.Size = New System.Drawing.Size(185, 26)
         Me.txtName.TabIndex = 1
         '
         'lblSpecies
@@ -250,7 +233,7 @@ Partial Class Form4
         Me.lblSpecies.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblSpecies.Location = New System.Drawing.Point(12, 65)
         Me.lblSpecies.Name = "lblSpecies"
-        Me.lblSpecies.Size = New System.Drawing.Size(52, 15)
+        Me.lblSpecies.Size = New System.Drawing.Size(64, 20)
         Me.lblSpecies.TabIndex = 2
         Me.lblSpecies.Text = "Species:"
         '
@@ -262,7 +245,7 @@ Partial Class Form4
         Me.cboSpecies.Items.AddRange(New Object() {"Dog", "Cat", "Small Pet", "Other"})
         Me.cboSpecies.Location = New System.Drawing.Point(80, 62)
         Me.cboSpecies.Name = "cboSpecies"
-        Me.cboSpecies.Size = New System.Drawing.Size(185, 21)
+        Me.cboSpecies.Size = New System.Drawing.Size(185, 27)
         Me.cboSpecies.TabIndex = 3
         '
         'lblAge
@@ -272,7 +255,7 @@ Partial Class Form4
         Me.lblAge.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblAge.Location = New System.Drawing.Point(12, 100)
         Me.lblAge.Name = "lblAge"
-        Me.lblAge.Size = New System.Drawing.Size(32, 15)
+        Me.lblAge.Size = New System.Drawing.Size(41, 20)
         Me.lblAge.TabIndex = 4
         Me.lblAge.Text = "Age:"
         '
@@ -281,7 +264,7 @@ Partial Class Form4
         Me.txtAge.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtAge.Location = New System.Drawing.Point(80, 97)
         Me.txtAge.Name = "txtAge"
-        Me.txtAge.Size = New System.Drawing.Size(185, 23)
+        Me.txtAge.Size = New System.Drawing.Size(185, 26)
         Me.txtAge.TabIndex = 5
         '
         'lblGender
@@ -291,7 +274,7 @@ Partial Class Form4
         Me.lblGender.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblGender.Location = New System.Drawing.Point(12, 135)
         Me.lblGender.Name = "lblGender"
-        Me.lblGender.Size = New System.Drawing.Size(51, 15)
+        Me.lblGender.Size = New System.Drawing.Size(65, 20)
         Me.lblGender.TabIndex = 6
         Me.lblGender.Text = "Gender:"
         '
@@ -303,7 +286,7 @@ Partial Class Form4
         Me.rbMale.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbMale.Location = New System.Drawing.Point(80, 133)
         Me.rbMale.Name = "rbMale"
-        Me.rbMale.Size = New System.Drawing.Size(51, 19)
+        Me.rbMale.Size = New System.Drawing.Size(63, 24)
         Me.rbMale.TabIndex = 7
         Me.rbMale.TabStop = True
         Me.rbMale.Text = "Male"
@@ -316,7 +299,7 @@ Partial Class Form4
         Me.rbFemale.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbFemale.Location = New System.Drawing.Point(150, 133)
         Me.rbFemale.Name = "rbFemale"
-        Me.rbFemale.Size = New System.Drawing.Size(63, 19)
+        Me.rbFemale.Size = New System.Drawing.Size(78, 24)
         Me.rbFemale.TabIndex = 8
         Me.rbFemale.Text = "Female"
         Me.rbFemale.UseVisualStyleBackColor = True
@@ -328,7 +311,7 @@ Partial Class Form4
         Me.lblSize.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblSize.Location = New System.Drawing.Point(12, 170)
         Me.lblSize.Name = "lblSize"
-        Me.lblSize.Size = New System.Drawing.Size(33, 15)
+        Me.lblSize.Size = New System.Drawing.Size(40, 20)
         Me.lblSize.TabIndex = 9
         Me.lblSize.Text = "Size:"
         '
@@ -340,7 +323,7 @@ Partial Class Form4
         Me.cboSize.Items.AddRange(New Object() {"Small", "Medium", "Large"})
         Me.cboSize.Location = New System.Drawing.Point(80, 167)
         Me.cboSize.Name = "cboSize"
-        Me.cboSize.Size = New System.Drawing.Size(185, 21)
+        Me.cboSize.Size = New System.Drawing.Size(185, 27)
         Me.cboSize.TabIndex = 10
         '
         'lblColor
@@ -350,7 +333,7 @@ Partial Class Form4
         Me.lblColor.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblColor.Location = New System.Drawing.Point(12, 205)
         Me.lblColor.Name = "lblColor"
-        Me.lblColor.Size = New System.Drawing.Size(39, 15)
+        Me.lblColor.Size = New System.Drawing.Size(51, 20)
         Me.lblColor.TabIndex = 11
         Me.lblColor.Text = "Color:"
         '
@@ -359,7 +342,7 @@ Partial Class Form4
         Me.txtColor.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtColor.Location = New System.Drawing.Point(80, 202)
         Me.txtColor.Name = "txtColor"
-        Me.txtColor.Size = New System.Drawing.Size(185, 23)
+        Me.txtColor.Size = New System.Drawing.Size(185, 26)
         Me.txtColor.TabIndex = 12
         '
         'lblBreed
@@ -369,7 +352,7 @@ Partial Class Form4
         Me.lblBreed.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblBreed.Location = New System.Drawing.Point(12, 240)
         Me.lblBreed.Name = "lblBreed"
-        Me.lblBreed.Size = New System.Drawing.Size(43, 15)
+        Me.lblBreed.Size = New System.Drawing.Size(54, 20)
         Me.lblBreed.TabIndex = 13
         Me.lblBreed.Text = "Breed:"
         '
@@ -378,7 +361,7 @@ Partial Class Form4
         Me.txtBreed.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtBreed.Location = New System.Drawing.Point(80, 237)
         Me.txtBreed.Name = "txtBreed"
-        Me.txtBreed.Size = New System.Drawing.Size(185, 23)
+        Me.txtBreed.Size = New System.Drawing.Size(185, 26)
         Me.txtBreed.TabIndex = 14
         '
         'grpHealth
@@ -421,7 +404,7 @@ Partial Class Form4
         Me.rbPetsYes.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbPetsYes.Location = New System.Drawing.Point(14, 24)
         Me.rbPetsYes.Name = "rbPetsYes"
-        Me.rbPetsYes.Size = New System.Drawing.Size(42, 19)
+        Me.rbPetsYes.Size = New System.Drawing.Size(51, 24)
         Me.rbPetsYes.TabIndex = 0
         Me.rbPetsYes.TabStop = True
         Me.rbPetsYes.Text = "Yes"
@@ -434,7 +417,7 @@ Partial Class Form4
         Me.rbPetsNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbPetsNo.Location = New System.Drawing.Point(84, 24)
         Me.rbPetsNo.Name = "rbPetsNo"
-        Me.rbPetsNo.Size = New System.Drawing.Size(41, 19)
+        Me.rbPetsNo.Size = New System.Drawing.Size(50, 24)
         Me.rbPetsNo.TabIndex = 1
         Me.rbPetsNo.Text = "No"
         Me.rbPetsNo.UseVisualStyleBackColor = True
@@ -461,7 +444,7 @@ Partial Class Form4
         Me.rbVacYes.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbVacYes.Location = New System.Drawing.Point(14, 24)
         Me.rbVacYes.Name = "rbVacYes"
-        Me.rbVacYes.Size = New System.Drawing.Size(42, 19)
+        Me.rbVacYes.Size = New System.Drawing.Size(51, 24)
         Me.rbVacYes.TabIndex = 0
         Me.rbVacYes.TabStop = True
         Me.rbVacYes.Text = "Yes"
@@ -474,7 +457,7 @@ Partial Class Form4
         Me.rbVacNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbVacNo.Location = New System.Drawing.Point(84, 24)
         Me.rbVacNo.Name = "rbVacNo"
-        Me.rbVacNo.Size = New System.Drawing.Size(41, 19)
+        Me.rbVacNo.Size = New System.Drawing.Size(50, 24)
         Me.rbVacNo.TabIndex = 1
         Me.rbVacNo.Text = "No"
         Me.rbVacNo.UseVisualStyleBackColor = True
@@ -486,7 +469,7 @@ Partial Class Form4
         Me.lblVacStatus.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblVacStatus.Location = New System.Drawing.Point(12, 152)
         Me.lblVacStatus.Name = "lblVacStatus"
-        Me.lblVacStatus.Size = New System.Drawing.Size(109, 15)
+        Me.lblVacStatus.Size = New System.Drawing.Size(136, 20)
         Me.lblVacStatus.TabIndex = 2
         Me.lblVacStatus.Text = "Vaccine Complete:"
         '
@@ -498,7 +481,7 @@ Partial Class Form4
         Me.cboVacStatus.Items.AddRange(New Object() {"Complete", "Incomplete", "Unknown"})
         Me.cboVacStatus.Location = New System.Drawing.Point(15, 172)
         Me.cboVacStatus.Name = "cboVacStatus"
-        Me.cboVacStatus.Size = New System.Drawing.Size(250, 21)
+        Me.cboVacStatus.Size = New System.Drawing.Size(250, 27)
         Me.cboVacStatus.TabIndex = 3
         '
         'lblVacKind
@@ -508,7 +491,7 @@ Partial Class Form4
         Me.lblVacKind.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblVacKind.Location = New System.Drawing.Point(12, 208)
         Me.lblVacKind.Name = "lblVacKind"
-        Me.lblVacKind.Size = New System.Drawing.Size(126, 15)
+        Me.lblVacKind.Size = New System.Drawing.Size(162, 20)
         Me.lblVacKind.TabIndex = 4
         Me.lblVacKind.Text = "What kind of vaccine?"
         '
@@ -517,7 +500,7 @@ Partial Class Form4
         Me.txtVacKind.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtVacKind.Location = New System.Drawing.Point(15, 228)
         Me.txtVacKind.Name = "txtVacKind"
-        Me.txtVacKind.Size = New System.Drawing.Size(250, 23)
+        Me.txtVacKind.Size = New System.Drawing.Size(250, 26)
         Me.txtVacKind.TabIndex = 5
         '
         'grpTraits
@@ -559,7 +542,7 @@ Partial Class Form4
         Me.rbTemp1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbTemp1.Location = New System.Drawing.Point(12, 30)
         Me.rbTemp1.Name = "rbTemp1"
-        Me.rbTemp1.Size = New System.Drawing.Size(31, 19)
+        Me.rbTemp1.Size = New System.Drawing.Size(38, 24)
         Me.rbTemp1.TabIndex = 0
         Me.rbTemp1.Text = "1"
         Me.rbTemp1.UseVisualStyleBackColor = True
@@ -571,7 +554,7 @@ Partial Class Form4
         Me.rbTemp2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbTemp2.Location = New System.Drawing.Point(62, 30)
         Me.rbTemp2.Name = "rbTemp2"
-        Me.rbTemp2.Size = New System.Drawing.Size(31, 19)
+        Me.rbTemp2.Size = New System.Drawing.Size(38, 24)
         Me.rbTemp2.TabIndex = 1
         Me.rbTemp2.Text = "2"
         Me.rbTemp2.UseVisualStyleBackColor = True
@@ -584,7 +567,7 @@ Partial Class Form4
         Me.rbTemp3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbTemp3.Location = New System.Drawing.Point(112, 30)
         Me.rbTemp3.Name = "rbTemp3"
-        Me.rbTemp3.Size = New System.Drawing.Size(31, 19)
+        Me.rbTemp3.Size = New System.Drawing.Size(38, 24)
         Me.rbTemp3.TabIndex = 2
         Me.rbTemp3.TabStop = True
         Me.rbTemp3.Text = "3"
@@ -597,7 +580,7 @@ Partial Class Form4
         Me.rbTemp4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbTemp4.Location = New System.Drawing.Point(162, 30)
         Me.rbTemp4.Name = "rbTemp4"
-        Me.rbTemp4.Size = New System.Drawing.Size(31, 19)
+        Me.rbTemp4.Size = New System.Drawing.Size(38, 24)
         Me.rbTemp4.TabIndex = 3
         Me.rbTemp4.Text = "4"
         Me.rbTemp4.UseVisualStyleBackColor = True
@@ -609,7 +592,7 @@ Partial Class Form4
         Me.rbTemp5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbTemp5.Location = New System.Drawing.Point(212, 30)
         Me.rbTemp5.Name = "rbTemp5"
-        Me.rbTemp5.Size = New System.Drawing.Size(31, 19)
+        Me.rbTemp5.Size = New System.Drawing.Size(38, 24)
         Me.rbTemp5.TabIndex = 4
         Me.rbTemp5.Text = "5"
         Me.rbTemp5.UseVisualStyleBackColor = True
@@ -621,7 +604,7 @@ Partial Class Form4
         Me.lblTempHint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(100, Byte), Integer), CType(CType(100, Byte), Integer))
         Me.lblTempHint.Location = New System.Drawing.Point(10, 66)
         Me.lblTempHint.Name = "lblTempHint"
-        Me.lblTempHint.Size = New System.Drawing.Size(225, 12)
+        Me.lblTempHint.Size = New System.Drawing.Size(258, 17)
         Me.lblTempHint.TabIndex = 5
         Me.lblTempHint.Text = "Chill                     Mid                     Hyper"
         '
@@ -650,7 +633,7 @@ Partial Class Form4
         Me.rbCling1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbCling1.Location = New System.Drawing.Point(12, 30)
         Me.rbCling1.Name = "rbCling1"
-        Me.rbCling1.Size = New System.Drawing.Size(31, 19)
+        Me.rbCling1.Size = New System.Drawing.Size(38, 24)
         Me.rbCling1.TabIndex = 0
         Me.rbCling1.Text = "1"
         Me.rbCling1.UseVisualStyleBackColor = True
@@ -662,7 +645,7 @@ Partial Class Form4
         Me.rbCling2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbCling2.Location = New System.Drawing.Point(62, 30)
         Me.rbCling2.Name = "rbCling2"
-        Me.rbCling2.Size = New System.Drawing.Size(31, 19)
+        Me.rbCling2.Size = New System.Drawing.Size(38, 24)
         Me.rbCling2.TabIndex = 1
         Me.rbCling2.Text = "2"
         Me.rbCling2.UseVisualStyleBackColor = True
@@ -675,7 +658,7 @@ Partial Class Form4
         Me.rbCling3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbCling3.Location = New System.Drawing.Point(112, 30)
         Me.rbCling3.Name = "rbCling3"
-        Me.rbCling3.Size = New System.Drawing.Size(31, 19)
+        Me.rbCling3.Size = New System.Drawing.Size(38, 24)
         Me.rbCling3.TabIndex = 2
         Me.rbCling3.TabStop = True
         Me.rbCling3.Text = "3"
@@ -688,7 +671,7 @@ Partial Class Form4
         Me.rbCling4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbCling4.Location = New System.Drawing.Point(162, 30)
         Me.rbCling4.Name = "rbCling4"
-        Me.rbCling4.Size = New System.Drawing.Size(31, 19)
+        Me.rbCling4.Size = New System.Drawing.Size(38, 24)
         Me.rbCling4.TabIndex = 3
         Me.rbCling4.Text = "4"
         Me.rbCling4.UseVisualStyleBackColor = True
@@ -700,7 +683,7 @@ Partial Class Form4
         Me.rbCling5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.rbCling5.Location = New System.Drawing.Point(212, 30)
         Me.rbCling5.Name = "rbCling5"
-        Me.rbCling5.Size = New System.Drawing.Size(31, 19)
+        Me.rbCling5.Size = New System.Drawing.Size(38, 24)
         Me.rbCling5.TabIndex = 4
         Me.rbCling5.Text = "5"
         Me.rbCling5.UseVisualStyleBackColor = True
@@ -712,7 +695,7 @@ Partial Class Form4
         Me.lblClingHint.ForeColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(100, Byte), Integer), CType(CType(100, Byte), Integer))
         Me.lblClingHint.Location = New System.Drawing.Point(10, 66)
         Me.lblClingHint.Name = "lblClingHint"
-        Me.lblClingHint.Size = New System.Drawing.Size(227, 12)
+        Me.lblClingHint.Size = New System.Drawing.Size(274, 17)
         Me.lblClingHint.TabIndex = 5
         Me.lblClingHint.Text = "Cuddler                  Mid             Independent"
         '
@@ -743,7 +726,7 @@ Partial Class Form4
         Me.lblOwner.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblOwner.Location = New System.Drawing.Point(12, 30)
         Me.lblOwner.Name = "lblOwner"
-        Me.lblOwner.Size = New System.Drawing.Size(65, 15)
+        Me.lblOwner.Size = New System.Drawing.Size(84, 20)
         Me.lblOwner.TabIndex = 0
         Me.lblOwner.Text = "Full Name:"
         '
@@ -752,7 +735,7 @@ Partial Class Form4
         Me.txtOwner.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtOwner.Location = New System.Drawing.Point(115, 27)
         Me.txtOwner.Name = "txtOwner"
-        Me.txtOwner.Size = New System.Drawing.Size(435, 23)
+        Me.txtOwner.Size = New System.Drawing.Size(435, 26)
         Me.txtOwner.TabIndex = 1
         '
         'lblPhone
@@ -762,7 +745,7 @@ Partial Class Form4
         Me.lblPhone.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblPhone.Location = New System.Drawing.Point(12, 65)
         Me.lblPhone.Name = "lblPhone"
-        Me.lblPhone.Size = New System.Drawing.Size(99, 15)
+        Me.lblPhone.Size = New System.Drawing.Size(127, 20)
         Me.lblPhone.TabIndex = 2
         Me.lblPhone.Text = "Contact number:"
         '
@@ -771,7 +754,7 @@ Partial Class Form4
         Me.txtPhone.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtPhone.Location = New System.Drawing.Point(115, 62)
         Me.txtPhone.Name = "txtPhone"
-        Me.txtPhone.Size = New System.Drawing.Size(435, 23)
+        Me.txtPhone.Size = New System.Drawing.Size(435, 26)
         Me.txtPhone.TabIndex = 3
         '
         'lblCity
@@ -781,7 +764,7 @@ Partial Class Form4
         Me.lblCity.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblCity.Location = New System.Drawing.Point(12, 100)
         Me.lblCity.Name = "lblCity"
-        Me.lblCity.Size = New System.Drawing.Size(86, 15)
+        Me.lblCity.Size = New System.Drawing.Size(107, 20)
         Me.lblCity.TabIndex = 4
         Me.lblCity.Text = "City/Province:"
         '
@@ -790,7 +773,7 @@ Partial Class Form4
         Me.txtCity.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtCity.Location = New System.Drawing.Point(115, 97)
         Me.txtCity.Name = "txtCity"
-        Me.txtCity.Size = New System.Drawing.Size(160, 23)
+        Me.txtCity.Size = New System.Drawing.Size(160, 26)
         Me.txtCity.TabIndex = 5
         '
         'lblEmail
@@ -800,7 +783,7 @@ Partial Class Form4
         Me.lblEmail.ForeColor = System.Drawing.Color.FromArgb(CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.lblEmail.Location = New System.Drawing.Point(290, 100)
         Me.lblEmail.Name = "lblEmail"
-        Me.lblEmail.Size = New System.Drawing.Size(39, 15)
+        Me.lblEmail.Size = New System.Drawing.Size(51, 20)
         Me.lblEmail.TabIndex = 6
         Me.lblEmail.Text = "Email:"
         '
@@ -809,7 +792,7 @@ Partial Class Form4
         Me.txtEmail.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtEmail.Location = New System.Drawing.Point(340, 97)
         Me.txtEmail.Name = "txtEmail"
-        Me.txtEmail.Size = New System.Drawing.Size(210, 23)
+        Me.txtEmail.Size = New System.Drawing.Size(210, 26)
         Me.txtEmail.TabIndex = 7
         '
         'grpPhoto
@@ -867,7 +850,7 @@ Partial Class Form4
         '
         'Form4
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(247, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(234, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(930, 620)
@@ -880,7 +863,6 @@ Partial Class Form4
         Me.Controls.Add(Me.lblSubtitle)
         Me.Controls.Add(Me.lblTitle)
         Me.Controls.Add(Me.btnBack)
-        Me.Controls.Add(Me.btnRecords)
         Me.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Name = "Form4"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -894,7 +876,6 @@ Partial Class Form4
         Me.grpVaccinated.ResumeLayout(False)
         Me.grpVaccinated.PerformLayout()
         Me.grpTraits.ResumeLayout(False)
-        Me.grpTraits.PerformLayout()
         Me.grpTemperament.ResumeLayout(False)
         Me.grpTemperament.PerformLayout()
         Me.grpClinginess.ResumeLayout(False)

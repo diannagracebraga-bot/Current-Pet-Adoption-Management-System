@@ -6,7 +6,116 @@ Imports MySql.Data.MySqlClient
 Public Class Form4
 
     Private selectedImagePath As String = ""
+    Public isEditMode As Boolean = False
 
+    Private Sub ClearRadioButtons()
+
+        rbFemale.Checked = False
+        rbMale.Checked = False
+
+        rbPetsYes.Checked = False
+        rbPetsNo.Checked = False
+
+        rbVacYes.Checked = False
+        rbVacNo.Checked = False
+
+        rbTemp1.Checked = False
+        rbTemp2.Checked = False
+        rbTemp3.Checked = False
+        rbTemp4.Checked = False
+        rbTemp5.Checked = False
+
+        rbCling1.Checked = False
+        rbCling2.Checked = False
+        rbCling3.Checked = False
+        rbCling4.Checked = False
+        rbCling5.Checked = False
+
+    End Sub
+
+    Sub loadPetForEdit()
+        Try
+            openCon()
+            cmd.Connection = con
+            cmd.CommandText = "SELECT * FROM pets_tbl WHERE id = '" & selectedPetID & "'"
+
+            Dim reader As MySqlDataReader = cmd.ExecuteReader()
+
+            If reader.Read() Then
+
+                txtName.Text = reader("name").ToString()
+                cboSpecies.Text = reader("species").ToString()
+                txtBreed.Text = reader("breed").ToString()
+                txtAge.Text = reader("age").ToString()
+                cboSize.Text = reader("size").ToString()
+                txtColor.Text = reader("color").ToString()
+
+                txtOwner.Text = reader("owner_name").ToString()
+                txtPhone.Text = reader("owner_phone").ToString()
+                txtCity.Text = reader("owner_city").ToString()
+                txtEmail.Text = reader("owner_email").ToString()
+
+                cboVacStatus.Text = reader("vaccine_complete").ToString()
+                txtVacKind.Text = reader("vaccine_kind").ToString()
+
+                If reader("gender").ToString() = "Female" Then
+                    rbFemale.Checked = True
+                Else
+                    rbMale.Checked = True
+                End If
+
+                If reader("live_with_pets").ToString() = "Yes" Then
+                    rbPetsYes.Checked = True
+                Else
+                    rbPetsNo.Checked = True
+                End If
+
+                If reader("vaccinated").ToString() = "Yes" Then
+                    rbVacYes.Checked = True
+                Else
+                    rbVacNo.Checked = True
+                End If
+
+                Dim temp As Integer = Val(reader("temperament").ToString())
+
+                If temp = 1 Then
+                    rbTemp1.Checked = True
+                ElseIf temp = 2 Then
+                    rbTemp2.Checked = True
+                ElseIf temp = 3 Then
+                    rbTemp3.Checked = True
+                ElseIf temp = 4 Then
+                    rbTemp4.Checked = True
+                Else
+                    rbTemp5.Checked = True
+                End If
+
+                Dim cling As Integer = Val(reader("clinginess").ToString())
+
+                If cling = 1 Then
+                    rbCling1.Checked = True
+                ElseIf cling = 2 Then
+                    rbCling2.Checked = True
+                ElseIf cling = 3 Then
+                    rbCling3.Checked = True
+                ElseIf cling = 4 Then
+                    rbCling4.Checked = True
+                Else
+                    rbCling5.Checked = True
+                End If
+
+            End If
+
+            reader.Close()
+
+        Catch ex As Exception
+            MessageBox.Show("Error loading pet information: " & ex.Message)
+        Finally
+            If con.State = ConnectionState.Open Then
+                con.Close()
+            End If
+        End Try
+    End Sub
     Private Sub Form4_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         If Not isLoggedIn Then
             MessageBox.Show("Please log in first to add a pet for adoption.", "Login Required", MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -14,8 +123,18 @@ Public Class Form4
             Me.Hide()
             Return
         End If
-        If Not String.IsNullOrEmpty(currentUser) Then
-            txtOwner.Text = currentUser
+
+        ClearRadioButtons()
+
+        If isEditMode Then
+            btnSave.Text = "Update Pet"
+            loadPetForEdit()
+        Else
+            btnSave.Text = "Save"
+
+            If Not String.IsNullOrEmpty(currentUser) Then
+                txtOwner.Text = currentUser
+            End If
         End If
     End Sub
 
@@ -27,8 +146,10 @@ Public Class Form4
                 Me.Hide()
                 Return
             End If
-            If Not String.IsNullOrEmpty(currentUser) Then
-                txtOwner.Text = currentUser
+            If Not isEditMode Then
+                If Not String.IsNullOrEmpty(currentUser) Then
+                    txtOwner.Text = currentUser
+                End If
             End If
         End If
     End Sub
@@ -38,7 +159,7 @@ Public Class Form4
         Me.Hide()
     End Sub
 
-    Private Sub btnRecords_Click(sender As Object, e As EventArgs) Handles btnRecords.Click
+    Private Sub btnRecords_Click(sender As Object, e As EventArgs)
         Form5.Show()
         Me.Hide()
     End Sub
@@ -131,6 +252,37 @@ Public Class Form4
         Try
             openCon()
             cmd.Connection = con
+
+            If isEditMode Then
+
+                cmd.CommandText = "UPDATE pets_tbl SET " &
+                      "name='" & pName & "', " &
+                      "species='" & pSpecies & "', " &
+                      "breed='" & pBreed & "', " &
+                      "age='" & pAge & "', " &
+                      "gender='" & pGender & "', " &
+                      "size='" & pSize & "', " &
+                      "color='" & pColor & "', " &
+                      "live_with_pets='" & pLivePets & "', " &
+                      "vaccinated='" & pVaccinated & "', " &
+                      "vaccine_kind='" & pVacKind & "', " &
+                      "vaccine_complete='" & pVacComplete & "', " &
+                      "temperament='" & pTemp & "', " &
+                      "clinginess='" & pCling & "', " &
+                      "owner_name='" & oName & "', " &
+                      "owner_phone='" & oPhone & "', " &
+                      "owner_city='" & oCity & "', " &
+                      "owner_email='" & oEmail & "' " &
+                      "WHERE id='" & selectedPetID & "'"
+
+                cmd.ExecuteNonQuery()
+
+                MessageBox.Show("Pet updated successfully!")
+                Me.Close()
+                Return
+
+            End If
+
             cmd.CommandText = "INSERT INTO pets_tbl (name, species, breed, age, gender, size, color, live_with_pets, vaccinated, vaccine_kind, vaccine_complete, temperament, clinginess, owner_name, owner_phone, owner_city, owner_email, status, date_added) VALUES (" &
                               "'" & pName.Replace("'", "''") & "', " &
                               "'" & pSpecies.Replace("'", "''") & "', " &
@@ -165,8 +317,14 @@ Public Class Form4
 
             MessageBox.Show("Pet listing submitted successfully! Your submission is now in 'Pending Review' status.", "Listing Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information)
 
-            Form5.Show()
-            Me.Hide()
+            If currentRole = "Admin" Then
+                Form6.Show()
+                Me.Hide()
+            ElseIf currentRole = "User" Then
+                Form5.Show()
+                Me.Hide()
+            End If
+
         Catch ex As Exception
             MessageBox.Show("Error saving pet to database: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally

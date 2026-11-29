@@ -36,7 +36,7 @@ Public Class Form5
         Me.Hide()
     End Sub
 
-    Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+    Private Sub btnAdd_Click(sender As Object, e As EventArgs)
         Form4.Show()
         Me.Hide()
     End Sub
@@ -48,9 +48,19 @@ Public Class Form5
         Try
             openCon()
             cmd.Connection = con
-            cmd.CommandText = "SELECT id, name, species, breed, age, gender, size, vaccinated, owner_name, owner_city, status, date_added FROM pets_tbl ORDER BY id ASC"
+            cmd.Parameters.Clear()
+
+            If currentRole = "Admin" Then
+                cmd.CommandText = "SELECT id, name, species, breed, age, gender, size, vaccinated, owner_name, owner_city, status, date_added FROM pets_tbl ORDER BY id ASC"
+
+            ElseIf currentRole = "User" Then
+                cmd.CommandText = "SELECT id, name, species, breed, age, gender, size, vaccinated, owner_name, owner_city, status, date_added FROM pets_tbl WHERE owner_name = @username ORDER BY id ASC"
+                cmd.Parameters.AddWithValue("@username", currentUser)
+            End If
+
             adapter.SelectCommand = cmd
             adapter.Fill(dt)
+
         Catch ex As Exception
             MessageBox.Show("Error loading records from database: " & ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally
