@@ -160,6 +160,8 @@ Partial Class Form4
         '
         'lblTitle
         '
+        Me.lblTitle.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblTitle.Font = New System.Drawing.Font("Segoe UI", 20.0!, System.Drawing.FontStyle.Bold)
         Me.lblTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(35, Byte), Integer), CType(CType(110, Byte), Integer), CType(CType(44, Byte), Integer))
         Me.lblTitle.Location = New System.Drawing.Point(30, 48)
@@ -171,6 +173,8 @@ Partial Class Form4
         '
         'lblSubtitle
         '
+        Me.lblSubtitle.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblSubtitle.Font = New System.Drawing.Font("Segoe UI", 9.5!)
         Me.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(80, Byte), Integer), CType(CType(80, Byte), Integer), CType(CType(80, Byte), Integer))
         Me.lblSubtitle.Location = New System.Drawing.Point(30, 85)
@@ -182,6 +186,8 @@ Partial Class Form4
         '
         'grpPetInfo
         '
+        Me.grpPetInfo.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.grpPetInfo.BackColor = System.Drawing.Color.White
         Me.grpPetInfo.Controls.Add(Me.lblName)
         Me.grpPetInfo.Controls.Add(Me.txtName)
@@ -366,6 +372,9 @@ Partial Class Form4
         '
         'grpHealth
         '
+        Me.grpHealth.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpHealth.BackColor = System.Drawing.Color.White
         Me.grpHealth.Controls.Add(Me.grpLiveWith)
         Me.grpHealth.Controls.Add(Me.grpVaccinated)
@@ -384,6 +393,8 @@ Partial Class Form4
         '
         'grpLiveWith
         '
+        Me.grpLiveWith.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpLiveWith.BackColor = System.Drawing.Color.White
         Me.grpLiveWith.Controls.Add(Me.rbPetsYes)
         Me.grpLiveWith.Controls.Add(Me.rbPetsNo)
@@ -424,6 +435,8 @@ Partial Class Form4
         '
         'grpVaccinated
         '
+        Me.grpVaccinated.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpVaccinated.BackColor = System.Drawing.Color.White
         Me.grpVaccinated.Controls.Add(Me.rbVacYes)
         Me.grpVaccinated.Controls.Add(Me.rbVacNo)
@@ -475,6 +488,8 @@ Partial Class Form4
         '
         'cboVacStatus
         '
+        Me.cboVacStatus.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.cboVacStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboVacStatus.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.cboVacStatus.FormattingEnabled = True
@@ -497,6 +512,8 @@ Partial Class Form4
         '
         'txtVacKind
         '
+        Me.txtVacKind.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.txtVacKind.Font = New System.Drawing.Font("Segoe UI", 8.5!)
         Me.txtVacKind.Location = New System.Drawing.Point(15, 228)
         Me.txtVacKind.Name = "txtVacKind"
@@ -505,6 +522,8 @@ Partial Class Form4
         '
         'grpTraits
         '
+        Me.grpTraits.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpTraits.BackColor = System.Drawing.Color.White
         Me.grpTraits.Controls.Add(Me.grpTemperament)
         Me.grpTraits.Controls.Add(Me.grpClinginess)
@@ -701,6 +720,8 @@ Partial Class Form4
         '
         'grpOwner
         '
+        Me.grpOwner.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpOwner.BackColor = System.Drawing.Color.White
         Me.grpOwner.Controls.Add(Me.lblOwner)
         Me.grpOwner.Controls.Add(Me.txtOwner)
@@ -797,6 +818,7 @@ Partial Class Form4
         '
         'grpPhoto
         '
+        Me.grpPhoto.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.grpPhoto.BackColor = System.Drawing.Color.White
         Me.grpPhoto.Controls.Add(Me.picPet)
         Me.grpPhoto.Controls.Add(Me.btnUpload)
@@ -836,6 +858,8 @@ Partial Class Form4
         '
         'btnSave
         '
+        Me.btnSave.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnSave.BackColor = System.Drawing.Color.FromArgb(CType(CType(31, Byte), Integer), CType(CType(122, Byte), Integer), CType(CType(40, Byte), Integer))
         Me.btnSave.FlatAppearance.BorderSize = 0
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
