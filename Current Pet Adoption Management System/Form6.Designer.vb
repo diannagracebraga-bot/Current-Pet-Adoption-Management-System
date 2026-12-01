@@ -108,7 +108,7 @@ Partial Class Form6
         '
         'pnlHeader
         '
-        Me.pnlHeader.BackColor = System.Drawing.Color.FromArgb(CType(CType(139, Byte), Integer), CType(CType(30, Byte), Integer), CType(CType(30, Byte), Integer))
+        Me.pnlHeader.BackColor = System.Drawing.Color.ForestGreen
         Me.pnlHeader.Controls.Add(Me.btnLogout)
         Me.pnlHeader.Controls.Add(Me.btnExit)
         Me.pnlHeader.Controls.Add(Me.btnHome)
@@ -423,9 +423,10 @@ Partial Class Form6
         '
         'flpQueue
         '
+        Me.flpQueue.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.flpQueue.AutoScroll = True
         Me.flpQueue.BackColor = System.Drawing.Color.White
-        Me.flpQueue.Dock = System.Windows.Forms.DockStyle.Fill
         Me.flpQueue.FlowDirection = System.Windows.Forms.FlowDirection.TopDown
         Me.flpQueue.Location = New System.Drawing.Point(0, 82)
         Me.flpQueue.Name = "flpQueue"
