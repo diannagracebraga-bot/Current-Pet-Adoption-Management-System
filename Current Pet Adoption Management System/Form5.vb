@@ -17,6 +17,9 @@ Public Class Form5
         End If
         loadMyPets()
         isLoading = False
+
+        CenterAdoptions()
+
     End Sub
 
     Private Sub Form5_VisibleChanged(sender As Object, e As EventArgs) Handles MyBase.VisibleChanged
@@ -75,6 +78,18 @@ Public Class Form5
             flpAdoptions.Controls.Add(card)
         Next
     End Sub
+    Private Sub CenterAdoptions()
+
+        flpAdoptions.Left = (Me.ClientSize.Width - flpAdoptions.Width) \ 2
+
+    End Sub
+    Private Sub Form5_Resize(sender As Object, e As EventArgs) Handles MyBase.Resize
+
+        CenterAdoptions()
+
+    End Sub
+
+
 
     Function CreateAdoptionRowCard(row As DataRow) As Panel
         Dim petId As String = row("id").ToString()
@@ -248,4 +263,7 @@ Public Class Form5
         End If
     End Sub
 
+    Private Sub flpAdoptions_Paint(sender As Object, e As PaintEventArgs) Handles flpAdoptions.Paint
+
+    End Sub
 End Class

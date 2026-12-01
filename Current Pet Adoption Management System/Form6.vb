@@ -705,4 +705,7 @@ Public Class Form6
         MessageBox.Show(btn.Tag.ToString(), "Adoption Application Details", MessageBoxButtons.OK, MessageBoxIcon.Information)
     End Sub
 
+    Private Sub flpQueue_Paint(sender As Object, e As PaintEventArgs)
+
+    End Sub
 End Class
